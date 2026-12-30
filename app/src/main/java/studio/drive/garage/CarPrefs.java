@@ -209,7 +209,8 @@ final class CarPrefs {
 
         canvas.save();
         canvas.translate(cx, cy);
-        canvas.scale(1f, 0.24f);
+        // Fade to transparent before the bitmap edge, including the wider 911.
+        canvas.scale(1f, Math.min(0.24f, (h - cy - 1f) / rxAmbient));
         paint.setShader(new RadialGradient(
                 0f, 0f, rxAmbient,
                 dark ? new int[]{0xB8000000, 0x48000000, 0x00000000}

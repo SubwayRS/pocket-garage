@@ -19,7 +19,7 @@
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_weight="64"
+            android:layout_weight="62"
             android:orientation="vertical">
 
             <LinearLayout
@@ -83,7 +83,7 @@
             android:id="@+id/bmw_car_box"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_weight="36"
+            android:layout_weight="38"
             android:contentDescription="打开车控" />
     </LinearLayout>
 </FrameLayout>

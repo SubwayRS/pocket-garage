@@ -11,6 +11,8 @@ import android.content.SharedPreferences;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.SizeF;
+import android.util.TypedValue;
+import android.view.View;
 import android.widget.RemoteViews;
 import android.widget.Toast;
 
@@ -58,6 +60,21 @@ public abstract class BmwOverviewWidget extends AppWidgetProvider {
         card.setImageViewBitmap(R.id.bmw_ov_canvas,
                 BrandType.renderBmwOverviewCard(context, m, width, height,
                         cn, locked, fuel, range, unit, updated));
+
+        boolean large = BrandType.expandedOverview(width, height);
+        card.setViewVisibility(R.id.bmw_ov_actions, large ? View.VISIBLE : View.GONE);
+        if (large) {
+            int pad = Math.round(width * .024f * context.getResources().getDisplayMetrics().density);
+            card.setViewPadding(R.id.bmw_ov_actions, pad, 0, pad, 0);
+            BmwWidget.forModel(m).bindShortcuts(context, card);
+        }
+        if (Build.VERSION.SDK_INT >= 31) {
+            int dp = TypedValue.COMPLEX_UNIT_DIP;
+            float split = height * (large ? .135f : .19f);
+            card.setViewLayoutHeight(R.id.bmw_ov_refresh, split, dp);
+            card.setViewLayoutMargin(R.id.bmw_ov_lock, RemoteViews.MARGIN_TOP, split, dp);
+            card.setViewLayoutHeight(R.id.bmw_ov_lock, height * .13f, dp);
+        }
 
         int base = 700 + m.ordinal() * 20;
         int flags = PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT;

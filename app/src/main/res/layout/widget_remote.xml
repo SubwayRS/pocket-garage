@@ -6,8 +6,8 @@
     android:background="@drawable/bg_remote_dark"
     android:paddingStart="16dp"
     android:paddingEnd="16dp"
-    android:paddingTop="14dp"
-    android:paddingBottom="14dp">
+    android:paddingTop="16dp"
+    android:paddingBottom="16dp">
 
     <!-- Header Row -->
     <LinearLayout
@@ -20,7 +20,7 @@
         <ImageView
             android:id="@+id/rc_title_img"
             android:layout_width="0dp"
-            android:layout_height="26dp"
+            android:layout_height="24dp"
             android:layout_weight="1"
             android:scaleType="fitStart"
             android:contentDescription="车辆名称"/>
@@ -38,8 +38,8 @@
 
             <ImageView
                 android:id="@+id/rc_clock"
-                android:layout_width="13dp"
-                android:layout_height="13dp"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
                 android:src="@drawable/ic_rc_clock"
                 android:scaleType="fitCenter"
                 android:importantForAccessibility="no"/>
@@ -48,7 +48,7 @@
                 android:id="@+id/rc_time_img"
                 android:layout_width="wrap_content"
                 android:layout_height="15dp"
-                android:layout_marginStart="4dp"
+                android:layout_marginStart="2dp"
                 android:scaleType="fitCenter"
                 android:contentDescription="更新时间"/>
         </LinearLayout>
@@ -57,26 +57,25 @@
             android:id="@+id/rc_divider_top"
             android:layout_width="1dp"
             android:layout_height="13dp"
-            android:layout_marginStart="6dp"
+            android:layout_marginStart="2dp"
             android:layout_marginEnd="6dp"
             android:background="#3C3E44"
             android:importantForAccessibility="no"/>
 
         <ImageView
             android:id="@+id/rc_settings"
-            android:layout_width="20dp"
-            android:layout_height="20dp"
-            android:layout_marginEnd="8dp"
-            android:padding="1dp"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_marginEnd="13dp"
             android:src="@drawable/ic_rc_settings"
             android:scaleType="fitCenter"
             android:contentDescription="车辆设置"/>
 
         <ImageView
             android:id="@+id/rc_crest"
-            android:layout_width="24dp"
-            android:layout_height="29dp"
-            android:src="@drawable/crest"
+            android:layout_width="18dp"
+            android:layout_height="24dp"
+            android:src="@drawable/rc_crest"
             android:scaleType="fitCenter"
             android:importantForAccessibility="no"/>
     </LinearLayout>
@@ -86,14 +85,14 @@
         android:id="@+id/rc_sub"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="9dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
         <ImageView
             android:id="@+id/rc_status"
-            android:layout_width="30dp"
-            android:layout_height="22dp"
+            android:layout_width="20dp"
+            android:layout_height="15dp"
             android:src="@drawable/ic_car_locked_dark"
             android:scaleType="fitStart"
             android:contentDescription="已锁止"/>
@@ -134,7 +133,7 @@
     <ImageView
         android:id="@+id/rc_metrics_img"
         android:layout_width="match_parent"
-        android:layout_height="40dp"
+        android:layout_height="36dp"
         android:scaleType="fitStart"
         android:contentDescription="电量与续航"/>
 
@@ -142,147 +141,11 @@
     <ImageView
         android:id="@+id/rc_bar"
         android:layout_width="match_parent"
-        android:layout_height="10dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginBottom="13dp"
+        android:layout_height="8dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="16dp"
         android:scaleType="fitXY"
         android:importantForAccessibility="no"/>
 
-    <!-- Bottom 4 Action Tiles -->
-    <LinearLayout
-        android:id="@+id/rc_actions"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
-
-        <LinearLayout
-            android:id="@+id/rc_btn_lock"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginEnd="4dp"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:paddingTop="11dp"
-            android:paddingBottom="10dp"
-            android:background="@drawable/tile_dark">
-
-            <ImageView
-                android:id="@+id/rc_icon_lock"
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:src="@drawable/ic_rc_key"
-                android:scaleType="fitCenter"
-                android:importantForAccessibility="no"/>
-
-            <TextView
-                android:id="@+id/rc_label_lock"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:text="锁止解锁"
-                android:textColor="#E5E7EB"
-                android:textSize="11dp"
-                android:singleLine="true"
-                android:includeFontPadding="false"/>
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/rc_btn_horn"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="4dp"
-            android:layout_marginEnd="4dp"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:paddingTop="11dp"
-            android:paddingBottom="10dp"
-            android:background="@drawable/tile_dark">
-
-            <ImageView
-                android:id="@+id/rc_icon_horn"
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:src="@drawable/ic_rc_horn"
-                android:scaleType="fitCenter"
-                android:importantForAccessibility="no"/>
-
-            <TextView
-                android:id="@+id/rc_label_horn"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:text="鸣笛闪灯"
-                android:textColor="#E5E7EB"
-                android:textSize="11dp"
-                android:singleLine="true"
-                android:includeFontPadding="false"/>
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/rc_btn_climate"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="4dp"
-            android:layout_marginEnd="4dp"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:paddingTop="11dp"
-            android:paddingBottom="10dp"
-            android:background="@drawable/tile_dark">
-
-            <ImageView
-                android:id="@+id/rc_icon_climate"
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:src="@drawable/ic_rc_climate"
-                android:scaleType="fitCenter"
-                android:importantForAccessibility="no"/>
-
-            <TextView
-                android:id="@+id/rc_label_climate"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:text="远程控温"
-                android:textColor="#E5E7EB"
-                android:textSize="11dp"
-                android:singleLine="true"
-                android:includeFontPadding="false"/>
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/rc_btn_scan"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="4dp"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:paddingTop="11dp"
-            android:paddingBottom="10dp"
-            android:background="@drawable/tile_dark">
-
-            <ImageView
-                android:id="@+id/rc_icon_scan"
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:src="@drawable/ic_rc_scan"
-                android:scaleType="fitCenter"
-                android:importantForAccessibility="no"/>
-
-            <TextView
-                android:id="@+id/rc_label_scan"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:text="扫一扫"
-                android:textColor="#E5E7EB"
-                android:textSize="11dp"
-                android:singleLine="true"
-                android:includeFontPadding="false"/>
-        </LinearLayout>
-    </LinearLayout>
+    <include layout="@layout/remote_actions"/>
 </LinearLayout>

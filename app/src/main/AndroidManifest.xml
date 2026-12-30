@@ -58,13 +58,13 @@
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
             </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_bmw"/>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_bmw_m3"/>
         </receiver>
         <receiver android:name=".BmwWidget$X7" android:exported="false" android:label="BMW X7 车控">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
             </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_bmw"/>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_bmw_x7"/>
         </receiver>
 
         <!-- My BMW 4x2 Overview Widgets -->
@@ -78,13 +78,13 @@
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
             </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_bmw_overview"/>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_bmw_overview_m3"/>
         </receiver>
         <receiver android:name=".BmwOverviewWidget$X7" android:exported="false" android:label="BMW X7 总览">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
             </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_bmw_overview"/>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_bmw_overview_x7"/>
         </receiver>
 
         <!-- Mercedes-Benz 4x2 Widgets -->
@@ -98,13 +98,13 @@
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
             </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_benz"/>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_benz_maybach"/>
         </receiver>
         <receiver android:name=".BenzWidget$EClass" android:exported="false" android:label="奔驰 E 300 L">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
             </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_benz"/>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_benz_e"/>
         </receiver>
     </application>
 </manifest>

@@ -11,6 +11,7 @@ import android.content.SharedPreferences;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.SizeF;
+import android.util.TypedValue;
 import android.view.View;
 import android.widget.RemoteViews;
 import android.widget.Toast;
@@ -73,6 +74,13 @@ public abstract class BenzWidget extends AppWidgetProvider {
                         fuel, range, unit, ago));
 
         card.setViewVisibility(R.id.mb_shortcut_bar, showShortcuts ? View.VISIBLE : View.GONE);
+
+        if (Build.VERSION.SDK_INT >= 31) {
+            int dp = TypedValue.COMPLEX_UNIT_DIP;
+            card.setViewLayoutHeight(R.id.mb_shortcut_bar, height * .195f, dp);
+            card.setViewLayoutHeight(R.id.mb_lock_area, height * .18f, dp);
+            card.setViewLayoutMargin(R.id.mb_lock_area, RemoteViews.MARGIN_TOP, height * .336f, dp);
+        }
 
         int base = 500 + m.ordinal() * 20;
         int flags = PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT;

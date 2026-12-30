@@ -250,9 +250,10 @@ public final class MainActivity extends Activity {
 
                 RemoteWidget rw = elec ? new RemoteWidget.Taycan() : new RemoteWidget.Carrera();
                 FrameLayout rf = new FrameLayout(this);
-                LinearLayout.LayoutParams rLp = new LinearLayout.LayoutParams(contentWidth, contentWidth);
+                float remoteHeight = wDp * RemoteWidget.HEIGHT / RemoteWidget.WIDTH;
+                LinearLayout.LayoutParams rLp = new LinearLayout.LayoutParams(contentWidth, Math.round(remoteHeight * density));
                 rLp.topMargin = dp(14);
-                rf.addView(rw.render(this, wDp, wDp).apply(this, rf));
+                rf.addView(rw.render(this, wDp, remoteHeight).apply(this, rf));
                 listContainer.addView(rf, rLp);
 
                 TextView pinRemote = button("＋  添加 4×4 远程控制到桌面", 0xFFFFFFFF, 0xFF1B1D22,
@@ -283,14 +284,14 @@ public final class MainActivity extends Activity {
                 of.addView(ov.render(this, wDp, wDp * oRatio).apply(this, of));
                 listContainer.addView(of, oLp);
 
-                TextView pinOv = button("＋  添加官方蓝底总览 4×2 到桌面", 0xFF1B1D22, 0xFFFFFFFF,
+                TextView pinOv = button("＋  添加蓝底总览 4×2（拉高显示四键）", 0xFF1B1D22, 0xFFFFFFFF,
                         () -> pinWidget(ov.getClass(), ov.render(this)));
                 LinearLayout.LayoutParams poLp = new LinearLayout.LayoutParams(contentWidth, dp(44));
                 poLp.topMargin = dp(8);
                 listContainer.addView(pinOv, poLp);
             } else {
                 BenzWidget mw = BenzWidget.forModel(m);
-                float ratio = .56f;
+                float ratio = 190f / 336f;
                 FrameLayout mf = new FrameLayout(this);
                 LinearLayout.LayoutParams mLp = new LinearLayout.LayoutParams(contentWidth, Math.round(contentWidth * ratio));
                 mLp.topMargin = dp(10);

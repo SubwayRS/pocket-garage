@@ -70,7 +70,7 @@ public abstract class CarWidget extends AppWidgetProvider {
         int tileNormal = dark ? R.drawable.tile_dark : R.drawable.tile_light;
         int tileActive = dark ? R.drawable.tile_dark_active : R.drawable.tile_light_active;
         int tileWarn = dark ? R.drawable.tile_dark_warn : R.drawable.tile_light_warn;
-        int iconNormal = dark ? 0xFFF2F4F7 : 0xFF141518;
+        int iconNormal = dark ? 0xFFFBFCFF : 0xFF010205;
         int labelNormal = dark ? 0xFFE5E7EB : 0xFF1C1E22;
         int activeAccent = dark ? 0xFF4ADE80 : 0xFF19874E;
         int warnAccent = dark ? 0xFFF59E0B : 0xFFC27803;
@@ -168,8 +168,8 @@ public abstract class CarWidget extends AppWidgetProvider {
                 card.setViewPadding(btnIds[i], 0, padTopBtn, 0, padBotBtn);
                 card.setTextViewTextSize(labelIds[i], dp, 11f * scale);
                 if (Build.VERSION.SDK_INT >= 31) {
-                    card.setViewLayoutWidth(iconIds[i], 14f * scale, dp);
-                    card.setViewLayoutHeight(iconIds[i], 14f * scale, dp);
+                    card.setViewLayoutWidth(iconIds[i], 16f * scale, dp);
+                    card.setViewLayoutHeight(iconIds[i], 16f * scale, dp);
                 }
             }
 

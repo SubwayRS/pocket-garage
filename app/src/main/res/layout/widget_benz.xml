@@ -28,7 +28,8 @@
         android:id="@+id/mb_lock_area"
         android:layout_width="110dp"
         android:layout_height="36dp"
-        android:layout_gravity="center_vertical|start"
+        android:layout_gravity="top|start"
+        android:layout_marginTop="64dp"
         android:contentDescription="切换锁止" />
 
     <LinearLayout

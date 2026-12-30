@@ -63,12 +63,9 @@ public abstract class BmwWidget extends AppWidgetProvider {
 
         int base = 300 + m.ordinal() * 20;
         int flags = PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT;
-        card.setOnClickPendingIntent(R.id.bmw_btn_lock, broadcast(context, ACTION_LOCK, base + 1, flags));
-        card.setOnClickPendingIntent(R.id.bmw_btn_unlock, broadcast(context, ACTION_UNLOCK, base + 2, flags));
-        card.setOnClickPendingIntent(R.id.bmw_btn_climate, broadcast(context, ACTION_CLIMATE, base + 3, flags));
+        bindShortcuts(context, card);
         card.setOnClickPendingIntent(R.id.bmw_btn_flash, broadcast(context, ACTION_FLASH, base + 4, flags));
         card.setOnClickPendingIntent(R.id.bmw_btn_horn, broadcast(context, ACTION_HORN, base + 5, flags));
-        card.setOnClickPendingIntent(R.id.bmw_btn_find, broadcast(context, ACTION_FIND, base + 6, flags));
 
         Intent open = new Intent(context, ControlsActivity.class)
                 .putExtra("car_key", m.key)
@@ -76,6 +73,15 @@ public abstract class BmwWidget extends AppWidgetProvider {
         PendingIntent openPi = PendingIntent.getActivity(context, base + 7, open, flags);
         card.setOnClickPendingIntent(R.id.bmw_car_box, openPi);
         return card;
+    }
+
+    void bindShortcuts(Context context, RemoteViews card) {
+        int base = 300 + model().ordinal() * 20;
+        int flags = PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT;
+        card.setOnClickPendingIntent(R.id.bmw_btn_lock, broadcast(context, ACTION_LOCK, base + 1, flags));
+        card.setOnClickPendingIntent(R.id.bmw_btn_unlock, broadcast(context, ACTION_UNLOCK, base + 2, flags));
+        card.setOnClickPendingIntent(R.id.bmw_btn_climate, broadcast(context, ACTION_CLIMATE, base + 3, flags));
+        card.setOnClickPendingIntent(R.id.bmw_btn_find, broadcast(context, ACTION_FIND, base + 6, flags));
     }
 
     private PendingIntent broadcast(Context context, String action, int requestCode, int flags) {

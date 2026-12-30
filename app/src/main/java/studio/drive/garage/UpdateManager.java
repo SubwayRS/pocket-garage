@@ -38,7 +38,7 @@ final class UpdateManager {
             "https://gitee.com/api/v5/repos/" + GITEE_OWNER + "/" + GITEE_REPO + "/contents/update.json";
     static final String RELEASES_PAGE =
             "https://gitee.com/" + GITEE_OWNER + "/" + GITEE_REPO + "/releases";
-    private static final String USER_AGENT = "PocketGarage/3.2 (Android)";
+    private static final String USER_AGENT = "PocketGarage/" + BuildConfig.VERSION_NAME + " (Android)";
 
     static final class UpdateInfo {
         int versionCode;
@@ -51,9 +51,9 @@ final class UpdateManager {
     static String currentVersionName(Context context) {
         try {
             PackageInfo info = context.getPackageManager().getPackageInfo(context.getPackageName(), 0);
-            return info.versionName != null ? info.versionName : "3.2";
+            return info.versionName != null ? info.versionName : BuildConfig.VERSION_NAME;
         } catch (PackageManager.NameNotFoundException ignored) {
-            return "3.2";
+            return BuildConfig.VERSION_NAME;
         }
     }
 

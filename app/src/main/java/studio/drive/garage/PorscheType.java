@@ -138,19 +138,20 @@ final class PorscheType {
         Paint.FontMetrics nfm = np.getFontMetrics();
         float baseline = h * 0.52f - (nfm.ascent + nfm.descent) * 0.5f;
 
+        float spacing = h / 36f;
         float x = 0f;
         c.drawText(energy, x, baseline, np);
-        x += np.measureText(energy) + 3.5f * d;
+        x += np.measureText(energy) + 4f * spacing;
         c.drawText("%", x, baseline, up);
-        x += up.measureText("%") + 11f * d;
+        x += up.measureText("%") + 12f * spacing;
 
-        float divTop = h * 0.24f;
-        float divBot = h * 0.78f;
+        float divTop = h * 0.30f;
+        float divBot = h * 0.75f;
         c.drawLine(x, divTop, x, divBot, dp);
-        x += 11f * d;
+        x += 12f * spacing;
 
         c.drawText(range, x, baseline, np);
-        x += np.measureText(range) + 3.5f * d;
+        x += np.measureText(range) + 4f * spacing;
         c.drawText(unit, x, baseline, up);
 
         return bmp;
