@@ -1,7 +1,8 @@
 {
-  "versionCode": 10,
-  "versionName": "3.2",
-  "changelog": "1. 新增 Gitee 应用内检查更新与直装渠道\n2. 宝马 4×2 车控版 & 蓝底总览版 1:1 复刻（My BMW 6.11.0 字体）\n3. 奔驰/迈巴赫 4×2 官方聚光灯底图 & Corporate A 衬线体复刻（支持可选底部纯黑 5 键栏）\n4. 保时捷 Taycan / 911 官方 14.2.1 1:1 复刻",
-  "apkUrl": "https://gitee.com/subwayrs/pocket-garage/releases/download/v3.2/PocketGarage-v3.2.apk",
-  "releaseUrl": "https://gitee.com/subwayrs/pocket-garage/releases/tag/v3.2"
+  "versionCode": 11,
+  "versionName": "3.3",
+  "changelog": "1. 保时捷：更新 4×4 远程控制图标、徽标、数字排版和深浅色背景，同步调整 4×2 快捷车控。\n2. 宝马：更新六键车控和蓝底总览。将总览组件拉高至 4×4，可直接锁车、解锁、通风和寻车。\n3. 奔驰与迈巴赫：调整车辆状态、续航及刷新图标、车型位置和可选的底部五键车控栏。\n4. 为宝马和奔驰的 9 个桌面组件增加按车型区分的系统预览，改善窄尺寸显示。\n\n本应用仅提供离线模拟，不连接真实车辆。v3.2 用户可直接覆盖安装，无需卸载。",
+  "apkUrl": "https://gitee.com/subwayrs/pocket-garage/releases/download/v3.3/PocketGarage-v3.3.apk",
+  "releaseUrl": "https://gitee.com/subwayrs/pocket-garage/releases/tag/v3.3",
+  "apkSha256": "ba9287f3da5a6f5d3aaf3083a29cf66e414a583eedeceb01ba36e981076a5077"
 }
