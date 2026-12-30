@@ -1,4 +1,5 @@
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/model_benz_maybach"
     android:initialLayout="@layout/widget_benz"
     android:previewImage="@drawable/preview_widget_benz_maybach"
     android:minWidth="250dp" android:minHeight="110dp"

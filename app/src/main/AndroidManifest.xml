@@ -20,47 +20,47 @@
         </activity>
 
         <!-- Porsche 4x4 Remote Control Widgets -->
-        <receiver android:name=".RemoteWidget$Taycan" android:exported="false" android:label="Taycan 远程控制">
+        <receiver android:name=".RemoteWidget$Taycan" android:exported="false" android:label="@string/widget_porsche_remote">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_remote"/>
         </receiver>
-        <receiver android:name=".RemoteWidget$Carrera" android:exported="false" android:label="911 远程控制">
+        <receiver android:name=".RemoteWidget$Carrera" android:exported="false" android:label="@string/widget_porsche_remote">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
             </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_remote"/>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_remote_carrera"/>
         </receiver>
 
         <!-- Porsche 4x2 Vehicle Status Widgets -->
-        <receiver android:name=".CarWidget$Taycan" android:exported="false" android:label="Taycan 车辆状态">
+        <receiver android:name=".CarWidget$Taycan" android:exported="false" android:label="@string/widget_porsche_connect">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget"/>
         </receiver>
-        <receiver android:name=".CarWidget$Carrera" android:exported="false" android:label="911 车辆状态">
+        <receiver android:name=".CarWidget$Carrera" android:exported="false" android:label="@string/widget_porsche_connect">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
             </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget"/>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_carrera"/>
         </receiver>
 
         <!-- My BMW 4x2 Control Widgets -->
-        <receiver android:name=".BmwWidget$M4" android:exported="false" android:label="BMW M4 车控">
+        <receiver android:name=".BmwWidget$M4" android:exported="false" android:label="@string/widget_bmw_remote">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_bmw"/>
         </receiver>
-        <receiver android:name=".BmwWidget$M3" android:exported="false" android:label="BMW M3 车控">
+        <receiver android:name=".BmwWidget$M3" android:exported="false" android:label="@string/widget_bmw_remote">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_bmw_m3"/>
         </receiver>
-        <receiver android:name=".BmwWidget$X7" android:exported="false" android:label="BMW X7 车控">
+        <receiver android:name=".BmwWidget$X7" android:exported="false" android:label="@string/widget_bmw_remote">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
             </intent-filter>
@@ -68,19 +68,19 @@
         </receiver>
 
         <!-- My BMW 4x2 Overview Widgets -->
-        <receiver android:name=".BmwOverviewWidget$M4" android:exported="false" android:label="BMW M4 总览">
+        <receiver android:name=".BmwOverviewWidget$M4" android:exported="false" android:label="@string/widget_bmw_overview">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_bmw_overview"/>
         </receiver>
-        <receiver android:name=".BmwOverviewWidget$M3" android:exported="false" android:label="BMW M3 总览">
+        <receiver android:name=".BmwOverviewWidget$M3" android:exported="false" android:label="@string/widget_bmw_overview">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_bmw_overview_m3"/>
         </receiver>
-        <receiver android:name=".BmwOverviewWidget$X7" android:exported="false" android:label="BMW X7 总览">
+        <receiver android:name=".BmwOverviewWidget$X7" android:exported="false" android:label="@string/widget_bmw_overview">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
             </intent-filter>
@@ -88,19 +88,19 @@
         </receiver>
 
         <!-- Mercedes-Benz 4x2 Widgets -->
-        <receiver android:name=".BenzWidget$GClass" android:exported="false" android:label="奔驰 G 500">
+        <receiver android:name=".BenzWidget$GClass" android:exported="false" android:label="@string/widget_benz">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_benz"/>
         </receiver>
-        <receiver android:name=".BenzWidget$Maybach" android:exported="false" android:label="迈巴赫 S 680">
+        <receiver android:name=".BenzWidget$Maybach" android:exported="false" android:label="@string/widget_benz">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_benz_maybach"/>
         </receiver>
-        <receiver android:name=".BenzWidget$EClass" android:exported="false" android:label="奔驰 E 300 L">
+        <receiver android:name=".BenzWidget$EClass" android:exported="false" android:label="@string/widget_benz">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
             </intent-filter>

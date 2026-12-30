@@ -27,6 +27,8 @@
 
 ## 支持品牌与组件
 
+从 v3.4 起，在系统小组件选择器的「随身车库」分组中，保时捷对应「Porsche Connect」和「车辆快捷控制」，宝马对应「远程服务」和「车辆概览」，奔驰和迈巴赫均为「梅赛德斯-奔驰」。同名组件可通过预览图和车型说明区分。桌面是否显示组件名或说明取决于启动器。
+
 | 品牌 | 车型 | 组件样式 | 亮点 |
 | --- | --- | --- | --- |
 | **保时捷** | Taycan / 911 Carrera S | 4×2 车辆状态 + 4×4 远程控制 | 官方 14.2.1 布局与 `Porsche Next` 字体，默认纯净版（可选底部快捷车控键） |
@@ -58,14 +60,14 @@ gradle assembleDebug
 
 ### 保持 v3.2 安装签名
 
-v3.2 使用原开发机的 Android 调试证书签名。v3.3 沿用该证书签署 Release 构建，支持覆盖安装。请保管好原签名文件，切换密钥前需先验证升级兼容性。
+v3.2 使用原开发机的 Android 调试证书签名。v3.3 和 v3.4 沿用该证书签署 Release 构建，支持覆盖安装。请保管好原签名文件，切换密钥前需先验证升级兼容性。
 
 在原构建机上使用 -LocalRelease -NoPush 生成 APK 和带 SHA-256 的版本清单。先推送 main，将同名 APK 上传至对应标签的 GitHub 发布草稿，再推送标签。工作流核对文件摘要后发布草稿，并同步同一份 APK 到 Gitee。
 
 ### 本地签名发版示例
 
 ```powershell
-.\scripts\release.ps1 -Version 3.4 -LocalRelease -NoPush -Notes "1. 新增功能说明`n2. 问题修复说明"
+.\scripts\release.ps1 -Version 3.5 -LocalRelease -NoPush -Notes "1. 新增功能说明`n2. 问题修复说明"
 ```
 
 ### 一次性 Secrets 配置（GitHub 仓库 → Settings → Secrets → Actions）

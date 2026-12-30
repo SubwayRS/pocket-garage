@@ -1,0 +1,17 @@
+<resources>
+    <string name="widget_porsche_connect">Porsche Connect</string>
+    <string name="widget_porsche_remote">车辆快捷控制</string>
+    <string name="widget_bmw_remote">远程服务</string>
+    <string name="widget_bmw_overview">车辆概览</string>
+    <string name="widget_benz">梅赛德斯-奔驰</string>
+
+    <!-- Model descriptions distinguish providers sharing a label in the widget picker. -->
+    <string name="model_taycan">Taycan</string>
+    <string name="model_carrera">911 Carrera S</string>
+    <string name="model_bmw_m4">BMW M4 雷霆版</string>
+    <string name="model_bmw_m3">BMW M3 雷霆版</string>
+    <string name="model_bmw_x7">BMW X7 M60i</string>
+    <string name="model_benz_g">G 500</string>
+    <string name="model_benz_maybach">迈巴赫 S 680</string>
+    <string name="model_benz_e">E 300 L</string>
+</resources>

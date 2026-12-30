@@ -1,4 +1,5 @@
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/model_bmw_m4"
     android:initialLayout="@layout/widget_bmw_overview"
     android:previewImage="@drawable/preview_widget_bmw_overview_m4"
     android:minWidth="250dp" android:minHeight="110dp"
