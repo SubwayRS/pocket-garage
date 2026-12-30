@@ -1,0 +1,148 @@
+name: Release & Sync Gitee
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (leave empty to use latest tag)'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve tag and changelog
+        id: meta
+        shell: bash
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          if [ -n "$INPUT_TAG" ]; then
+            TAG_NAME="$INPUT_TAG"
+          elif [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            TAG_NAME="${GITHUB_REF_NAME}"
+          else
+            TAG_NAME="$(git describe --tags --abbrev=0)"
+          fi
+          echo "tag=${TAG_NAME}" >> "$GITHUB_OUTPUT"
+          echo "apk_name=PocketGarage-${TAG_NAME}.apk" >> "$GITHUB_OUTPUT"
+
+          python3 - <<'PY' > /tmp/release_notes.md
+          import json, os, subprocess
+          notes = ""
+          if os.path.exists("update.json"):
+              try:
+                  with open("update.json", "r", encoding="utf-8") as f:
+                      data = json.load(f)
+                  notes = (data.get("changelog") or "").strip()
+              except Exception:
+                  pass
+          if not notes:
+              notes = subprocess.check_output(["git", "log", "-1", "--pretty=%B"], text=True).strip()
+          print("### 更新内容\n")
+          print(notes)
+          print("\n### 下载说明")
+          print("- 国内用户推荐从 Gitee Releases 下载与自动更新：https://gitee.com/subwayrs/pocket-garage/releases")
+          PY
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle 8.11.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
+      - name: Build APK
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          APK_NAME: ${{ steps.meta.outputs.apk_name }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > /tmp/release.keystore
+            export RELEASE_KEYSTORE_PATH=/tmp/release.keystore
+            gradle assembleRelease --console=plain
+            cp app/build/outputs/apk/release/app-release.apk "$APK_NAME"
+            rm -f /tmp/release.keystore
+          else
+            gradle assembleDebug --console=plain
+            cp app/build/outputs/apk/debug/app-debug.apk "$APK_NAME"
+          fi
+          ls -lh "$APK_NAME"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: 随身车库 ${{ steps.meta.outputs.tag }}
+          body_path: /tmp/release_notes.md
+          files: ${{ steps.meta.outputs.apk_name }}
+
+      - name: Sync repo & publish Gitee Release
+        shell: bash
+        env:
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+          TAG_NAME: ${{ steps.meta.outputs.tag }}
+          APK_NAME: ${{ steps.meta.outputs.apk_name }}
+        run: |
+          if [ -z "$GITEE_TOKEN" ]; then
+            echo "::notice::GITEE_TOKEN secret is not set; skipping Gitee mirror & release upload."
+            exit 0
+          fi
+
+          # 1. Mirror branch & tag to Gitee
+          git push --force "https://subwayrs:${GITEE_TOKEN}@gitee.com/subwayrs/pocket-garage.git" HEAD:refs/heads/main
+          git push --force "https://subwayrs:${GITEE_TOKEN}@gitee.com/subwayrs/pocket-garage.git" "refs/tags/${TAG_NAME}:refs/tags/${TAG_NAME}"
+
+          # 2. Find or create Gitee Release
+          EXISTING_ID="$(curl -sS "https://gitee.com/api/v5/repos/subwayrs/pocket-garage/releases/tags/${TAG_NAME}?access_token=${GITEE_TOKEN}" \
+            | python3 -c 'import sys,json; d=json.load(sys.stdin); print(d.get("id","") if isinstance(d,dict) else "")')"
+
+          if [ -n "$EXISTING_ID" ]; then
+            RELEASE_ID="$EXISTING_ID"
+            echo "Found existing Gitee release id=${RELEASE_ID}"
+          else
+            BODY="$(cat /tmp/release_notes.md)"
+            RELEASE_ID="$(curl -sS -X POST "https://gitee.com/api/v5/repos/subwayrs/pocket-garage/releases" \
+              -F "access_token=${GITEE_TOKEN}" \
+              -F "tag_name=${TAG_NAME}" \
+              -F "name=随身车库 ${TAG_NAME}" \
+              -F "body=${BODY}" \
+              -F "target_commitish=main" \
+              | python3 -c 'import sys,json; d=json.load(sys.stdin); print(d.get("id","") if isinstance(d,dict) else "")')"
+            if [ -z "$RELEASE_ID" ]; then
+              echo "::error::Failed to create Gitee release for ${TAG_NAME}"
+              exit 1
+            fi
+            echo "Created Gitee release id=${RELEASE_ID}"
+          fi
+
+          # 3. Upload APK asset to Gitee Release
+          HTTP_CODE="$(curl -sS -o /tmp/gitee_upload.json -w "%{http_code}" -X POST \
+            "https://gitee.com/api/v5/repos/subwayrs/pocket-garage/releases/${RELEASE_ID}/attach_files" \
+            -F "access_token=${GITEE_TOKEN}" \
+            -F "file=@${APK_NAME}")"
+          echo "Gitee asset upload HTTP status: ${HTTP_CODE}"
+          if [ "$HTTP_CODE" -lt 200 ] || [ "$HTTP_CODE" -ge 300 ]; then
+            cat /tmp/gitee_upload.json
+            exit 1
+          fi

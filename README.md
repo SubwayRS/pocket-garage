@@ -48,6 +48,21 @@ gradle assembleDebug
 
 产物位于 `app/build/outputs/apk/debug/app-debug.apk`。
 
+## 自动化发版（GitHub Actions + Gitee 同步）
+
+仓库已内置 CI/CD 工作流：推送 `v*` 标签后，GitHub Actions 会自动编译 APK、发布 GitHub Release，并同步代码、标签与 APK 附件到 Gitee Release。
+
+### 一键发版命令
+
+```powershell
+.\scripts\release.ps1 -Version 3.3 -Notes "1. 新增功能说明`n2. 问题修复说明"
+```
+
+### 一次性 Secrets 配置（GitHub 仓库 → Settings → Secrets → Actions）
+
+- **必填（启用自动同步 Gitee Release）**：`GITEE_TOKEN`（在 Gitee「设置 → 私人令牌」生成，勾选 `projects` 与 `pull_requests` 或完整仓库权限）
+- **可选（启用固定正式签名）**：`KEYSTORE_BASE64`、`KEYSTORE_PASSWORD`、`KEY_ALIAS`、`KEY_PASSWORD`（未配置时自动使用 debug 签名）
+
 ## 开源协议与免责声明
 
 - 代码以 [MIT License](LICENSE) 开源。

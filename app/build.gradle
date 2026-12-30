@@ -13,5 +13,22 @@ android {
         versionCode 10
         versionName '3.2'
     }
-}
 
+    signingConfigs {
+        if (System.getenv('RELEASE_KEYSTORE_PATH')) {
+            release {
+                storeFile file(System.getenv('RELEASE_KEYSTORE_PATH'))
+                storePassword System.getenv('RELEASE_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('RELEASE_KEY_ALIAS')
+                keyPassword System.getenv('RELEASE_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig System.getenv('RELEASE_KEYSTORE_PATH') ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+}
