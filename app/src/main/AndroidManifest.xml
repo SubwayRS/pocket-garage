@@ -1,0 +1,110 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <application android:label="随身车库" android:icon="@drawable/garage" android:allowBackup="false"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <provider
+            android:name=".ApkFileProvider"
+            android:authorities="studio.drive.garage.apkprovider"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+        <activity android:name=".ControlsActivity" android:exported="false" android:excludeFromRecents="true"
+            android:taskAffinity="studio.drive.garage.controls"
+            android:theme="@android:style/Theme.Material.Dialog.NoActionBar" />
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+
+        <!-- Porsche 4x4 Remote Control Widgets -->
+        <receiver android:name=".RemoteWidget$Taycan" android:exported="false" android:label="Taycan 远程控制">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_remote"/>
+        </receiver>
+        <receiver android:name=".RemoteWidget$Carrera" android:exported="false" android:label="911 远程控制">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_remote"/>
+        </receiver>
+
+        <!-- Porsche 4x2 Vehicle Status Widgets -->
+        <receiver android:name=".CarWidget$Taycan" android:exported="false" android:label="Taycan 车辆状态">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget"/>
+        </receiver>
+        <receiver android:name=".CarWidget$Carrera" android:exported="false" android:label="911 车辆状态">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget"/>
+        </receiver>
+
+        <!-- My BMW 4x2 Control Widgets -->
+        <receiver android:name=".BmwWidget$M4" android:exported="false" android:label="BMW M4 车控">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_bmw"/>
+        </receiver>
+        <receiver android:name=".BmwWidget$M3" android:exported="false" android:label="BMW M3 车控">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_bmw"/>
+        </receiver>
+        <receiver android:name=".BmwWidget$X7" android:exported="false" android:label="BMW X7 车控">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_bmw"/>
+        </receiver>
+
+        <!-- My BMW 4x2 Overview Widgets -->
+        <receiver android:name=".BmwOverviewWidget$M4" android:exported="false" android:label="BMW M4 总览">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_bmw_overview"/>
+        </receiver>
+        <receiver android:name=".BmwOverviewWidget$M3" android:exported="false" android:label="BMW M3 总览">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_bmw_overview"/>
+        </receiver>
+        <receiver android:name=".BmwOverviewWidget$X7" android:exported="false" android:label="BMW X7 总览">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_bmw_overview"/>
+        </receiver>
+
+        <!-- Mercedes-Benz 4x2 Widgets -->
+        <receiver android:name=".BenzWidget$GClass" android:exported="false" android:label="奔驰 G 500">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_benz"/>
+        </receiver>
+        <receiver android:name=".BenzWidget$Maybach" android:exported="false" android:label="迈巴赫 S 680">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_benz"/>
+        </receiver>
+        <receiver android:name=".BenzWidget$EClass" android:exported="false" android:label="奔驰 E 300 L">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_benz"/>
+        </receiver>
+    </application>
+</manifest>

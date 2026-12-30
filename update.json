@@ -1,0 +1,7 @@
+{
+  "versionCode": 10,
+  "versionName": "3.2",
+  "changelog": "1. 新增 Gitee 应用内检查更新与直装渠道\n2. 宝马 4×2 车控版 & 蓝底总览版 1:1 复刻（My BMW 6.11.0 字体）\n3. 奔驰/迈巴赫 4×2 官方聚光灯底图 & Corporate A 衬线体复刻（支持可选底部纯黑 5 键栏）\n4. 保时捷 Taycan / 911 官方 14.2.1 1:1 复刻",
+  "apkUrl": "https://gitee.com/subwayrs/pocket-garage/releases/download/v3.2/PocketGarage-v3.2.apk",
+  "releaseUrl": "https://gitee.com/subwayrs/pocket-garage/releases/tag/v3.2"
+}

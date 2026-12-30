@@ -1,0 +1,31 @@
+# Gradle & Android Studio
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Signing keys & binaries
+*.keystore
+*.jks
+*.apk
+*.aab
+
+# Local screenshots, test dumps, and scratch assets
+checks/
+Taycan-*
+v2.*
+v3.*
+桌面实测.png
+模拟车控.png
+紧凑布局.png
+保时捷-*.zip
+国区安卓14.2.1*/
+
+# OS files
+.DS_Store
+Thumbs.db

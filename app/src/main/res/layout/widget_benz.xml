@@ -1,0 +1,77 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent">
+
+    <ImageView
+        android:id="@+id/mb_canvas"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitXY"
+        android:contentDescription="Mercedes-Benz" />
+
+    <TextView
+        android:id="@+id/mb_car_box"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="打开车控" />
+
+    <TextView
+        android:id="@+id/mb_refresh_area"
+        android:layout_width="56dp"
+        android:layout_height="46dp"
+        android:layout_gravity="top|end"
+        android:contentDescription="刷新" />
+
+    <TextView
+        android:id="@+id/mb_lock_area"
+        android:layout_width="110dp"
+        android:layout_height="36dp"
+        android:layout_gravity="center_vertical|start"
+        android:contentDescription="切换锁止" />
+
+    <LinearLayout
+        android:id="@+id/mb_shortcut_bar"
+        android:layout_width="match_parent"
+        android:layout_height="38dp"
+        android:layout_gravity="bottom"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/mb_btn_lock"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="车锁" />
+
+        <TextView
+            android:id="@+id/mb_btn_engine"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="启动" />
+
+        <TextView
+            android:id="@+id/mb_btn_climate"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="空调" />
+
+        <TextView
+            android:id="@+id/mb_btn_window"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="车窗" />
+
+        <TextView
+            android:id="@+id/mb_btn_find"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="寻车" />
+    </LinearLayout>
+</FrameLayout>

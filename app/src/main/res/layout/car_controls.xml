@@ -1,0 +1,7 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="78dp" android:gravity="center">
+    <TextView android:id="@+id/lock" style="@style/Control" android:text="解锁"/>
+    <TextView android:id="@+id/climate" style="@style/Control" android:text="空调"/>
+    <TextView android:id="@+id/lights" style="@style/Control" android:text="车灯"/>
+    <TextView android:id="@+id/horn" style="@style/Control" android:text="鸣笛"/>
+</LinearLayout>
