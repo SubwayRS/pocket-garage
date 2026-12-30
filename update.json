@@ -1,8 +1,8 @@
 {
-  "versionCode": 11,
-  "versionName": "3.3",
-  "changelog": "1. 保时捷：更新 4×4 远程控制图标、徽标、数字排版和深浅色背景，同步调整 4×2 快捷车控。\n2. 宝马：更新六键车控和蓝底总览。将总览组件拉高至 4×4，可直接锁车、解锁、通风和寻车。\n3. 奔驰与迈巴赫：调整车辆状态、续航及刷新图标、车型位置和可选的底部五键车控栏。\n4. 为宝马和奔驰的 9 个桌面组件增加按车型区分的系统预览，改善窄尺寸显示。\n\n本应用仅提供离线模拟，不连接真实车辆。v3.2 用户可直接覆盖安装，无需卸载。",
-  "apkUrl": "https://gitee.com/subwayrs/pocket-garage/releases/download/v3.3/PocketGarage-v3.3.apk",
-  "releaseUrl": "https://gitee.com/subwayrs/pocket-garage/releases/tag/v3.3",
-  "apkSha256": "ba9287f3da5a6f5d3aaf3083a29cf66e414a583eedeceb01ba36e981076a5077"
+  "versionCode": 12,
+  "versionName": "3.4",
+  "changelog": "1. 更新 13 个桌面小组件名称。保时捷使用「Porsche Connect」和「车辆快捷控制」，宝马使用「远程服务」和「车辆概览」，奔驰及迈巴赫使用「梅赛德斯-奔驰」。\n2. 为各组件添加车型说明，补齐 Taycan 和 911 的独立预览图，方便在同名组件中选车。\n\n应用名仍为「随身车库」。不同桌面对组件名称和说明的显示方式可能不同。本应用仅供离线模拟，不连接真实车辆。v3.3 用户可直接覆盖安装。",
+  "apkUrl": "https://gitee.com/subwayrs/pocket-garage/releases/download/v3.4/PocketGarage-v3.4.apk",
+  "releaseUrl": "https://gitee.com/subwayrs/pocket-garage/releases/tag/v3.4",
+  "apkSha256": "180d7693f749240644208fb184fe7f8e0c95ffd0577eba4b64ba9811f549b176"
 }
