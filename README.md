@@ -56,10 +56,16 @@ gradle assembleDebug
 
 仓库已内置 CI/CD 工作流：推送 `v*` 标签后，GitHub Actions 会自动编译 APK、发布 GitHub Release，并同步代码、标签与 APK 附件到 Gitee Release。
 
-### 一键发版命令
+### 保持 v3.2 安装签名
+
+v3.2 使用原开发机的 Android 调试证书签名。v3.3 沿用该证书签署 Release 构建，支持覆盖安装。请保管好原签名文件，切换密钥前需先验证升级兼容性。
+
+在原构建机上使用 -LocalRelease -NoPush 生成 APK 和带 SHA-256 的版本清单。先推送 main，将同名 APK 上传至对应标签的 GitHub 发布草稿，再推送标签。工作流核对文件摘要后发布草稿，并同步同一份 APK 到 Gitee。
+
+### 本地签名发版示例
 
 ```powershell
-.\scripts\release.ps1 -Version 3.3 -Notes "1. 新增功能说明`n2. 问题修复说明"
+.\scripts\release.ps1 -Version 3.4 -LocalRelease -NoPush -Notes "1. 新增功能说明`n2. 问题修复说明"
 ```
 
 ### 一次性 Secrets 配置（GitHub 仓库 → Settings → Secrets → Actions）
